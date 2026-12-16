@@ -26,6 +26,16 @@ class TestLapstat(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(result.stdout, "90.34\n92.09\n91.19\n")
 
+    def test_single_lap(self):
+        result = run_lapstat("90.000\n")
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "90.00\n90.00\n90.00\n")
+
+    def test_blank_line_is_ignored(self):
+        result = run_lapstat("91.122\n\n90.342\n")
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "90.34\n91.12\n90.73\n")
+
     def test_invalid_input(self):
         result = run_lapstat("invalid\n")
         self.assertNotEqual(result.returncode, 0)
