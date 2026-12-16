@@ -2,15 +2,24 @@
 # SPDX-FileCopyrightText: 2026 Seiya Fukushima
 # SPDX-License-Identifier: BSD-3-Clause
 
+import math
 import sys
 
 lap_times = []
 for line in sys.stdin:
+    line = line.strip()
+    if line == "":
+        continue
     try:
-        lap_times.append(float(line))
+        lap_time = float(line)
     except ValueError:
         print("Invalid lap time", file=sys.stderr)
         sys.exit(1)
+    # nan, inf, zero and negative values are not valid lap times
+    if not math.isfinite(lap_time) or lap_time <= 0:
+        print("Invalid lap time", file=sys.stderr)
+        sys.exit(1)
+    lap_times.append(lap_time)
 
 if len(lap_times) == 0:
     print("No lap times entered", file=sys.stderr)
