@@ -8,4 +8,8 @@ lap_times = []
 for line in sys.stdin:
     lap_times.append(float(line))
 
-print(f"{min(lap_times):.2f}")
+fastest = min(lap_times)
+slowest = max(lap_times)
+average = sum(lap_times) / len(lap_times)
+
+print(f"{fastest:.2f}\n{slowest:.2f}\n{average:.2f}")
