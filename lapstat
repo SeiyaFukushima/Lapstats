@@ -6,7 +6,11 @@ import sys
 
 lap_times = []
 for line in sys.stdin:
-    lap_times.append(float(line))
+    try:
+        lap_times.append(float(line))
+    except ValueError:
+        print("Invalid lap time", file=sys.stderr)
+        sys.exit(1)
 
 fastest = min(lap_times)
 slowest = max(lap_times)
