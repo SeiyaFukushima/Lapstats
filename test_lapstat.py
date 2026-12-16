@@ -26,6 +26,25 @@ class TestLapstat(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertEqual(result.stdout, "90.34\n92.09\n91.19\n")
 
+    def test_invalid_input(self):
+        result = run_lapstat("invalid\n")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("Invalid lap time", result.stderr)
+
+    def test_not_a_positive_number(self):
+        for text in ["nan\n", "inf\n", "-90.0\n", "0\n", "1:30.000\n"]:
+            with self.subTest(text=text):
+                result = run_lapstat(text)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(result.stdout, "")
+
+    def test_empty_input(self):
+        result = run_lapstat("")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, "")
+        self.assertIn("No lap times entered", result.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()
