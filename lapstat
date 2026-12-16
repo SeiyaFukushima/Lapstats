@@ -1,0 +1,11 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Seiya Fukushima
+# SPDX-License-Identifier: BSD-3-Clause
+
+import sys
+
+lap_times = []
+for line in sys.stdin:
+    lap_times.append(float(line))
+
+print(f"{min(lap_times):.2f}")
