@@ -12,6 +12,10 @@ for line in sys.stdin:
         print("Invalid lap time", file=sys.stderr)
         sys.exit(1)
 
+if len(lap_times) == 0:
+    print("No lap times entered", file=sys.stderr)
+    sys.exit(1)
+
 fastest = min(lap_times)
 slowest = max(lap_times)
 average = sum(lap_times) / len(lap_times)
